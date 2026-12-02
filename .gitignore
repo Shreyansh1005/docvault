@@ -1,0 +1,26 @@
+# dependencies
+node_modules/
+
+# secrets: never upload these
+.env
+.env.*
+!.env.example
+
+# Expo / build output
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+*.jks
+*.p8
+*.p12
+*.key
+*.keystore
+*.mobileprovision
+
+# editor / tools
+.claude/
+.vscode/
+.DS_Store
+Thumbs.db
+npm-debug.log*
