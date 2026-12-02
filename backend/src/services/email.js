@@ -1,12 +1,33 @@
 import nodemailer from 'nodemailer';
 import { env } from '../config/env.js';
 
-const hasSmtp = Boolean(env.smtpUser && env.smtpPass);
+const hasBrevo = Boolean(env.brevoApiKey);
+const hasSmtp = !hasBrevo && Boolean(env.smtpUser && env.smtpPass);
 
-// Gmail SMTP: free, ~500 emails/day — plenty for launch
+// Gmail SMTP: free, ~500 emails/day. Works on your PC, but Render's FREE plan blocks SMTP ports.
 const transporter = hasSmtp
   ? nodemailer.createTransport({ service: 'gmail', auth: { user: env.smtpUser, pass: env.smtpPass } })
   : null;
+
+// "DocVault <you@gmail.com>"  →  { name: 'DocVault', email: 'you@gmail.com' }
+function parseFrom(from) {
+  const m = String(from).match(/^\s*(.*?)\s*<([^>]+)>\s*$/);
+  return m ? { name: m[1] || env.appName, email: m[2] } : { name: env.appName, email: String(from).trim() };
+}
+
+// Brevo's transactional email API: one HTTPS POST per email (port 443 is never blocked)
+async function sendWithBrevo({ to, subject, text, html }) {
+  const res = await fetch(env.brevoApiUrl, {
+    method: 'POST',
+    headers: { 'api-key': env.brevoApiKey, 'content-type': 'application/json', accept: 'application/json' },
+    body: JSON.stringify({ sender: parseFrom(env.mailFrom), to: [{ email: to }], subject, htmlContent: html, textContent: text }),
+  });
+  if (!res.ok) throw new Error(`Brevo ${res.status}: ${await res.text().catch(() => '')}`);
+}
+
+function printEmail({ to, subject, text }) {
+  console.log(`\n📧 [DEV EMAIL] to ${to}\n   Subject: ${subject}\n   ${text.replace(/\n/g, '\n   ')}\n`);
+}
 
 /** Simple branded HTML wrapper shared by every email */
 function layout(inner) {
@@ -15,13 +36,17 @@ function layout(inner) {
     <p style="color:#94a3b8;font-size:12px;margin-top:28px">${env.appName} · Family document reminders</p></div>`;
 }
 
-async function send({ to, subject, text, html }) {
-  // No SMTP configured → print the email so you can still test everything locally
-  if (!hasSmtp) {
-    console.log(`\n📧 [DEV EMAIL] to ${to}\n   Subject: ${subject}\n   ${text.replace(/\n/g, '\n   ')}\n`);
-    return;
+async function send(mail) {
+  // Nothing configured → print the email so you can still test everything (codes appear in the logs)
+  if (!hasBrevo && !hasSmtp) return printEmail(mail);
+  try {
+    if (hasBrevo) await sendWithBrevo(mail);
+    else await transporter.sendMail({ from: env.mailFrom, ...mail });
+  } catch (err) {
+    // Never break sign-up because email failed: log why, and print the email so the code is still findable
+    console.error(`✉️  Email to ${mail.to} failed: ${err.message}`);
+    printEmail(mail);
   }
-  await transporter.sendMail({ from: env.mailFrom, to, subject, text, html });
 }
 
 /* ── OTP emails ── */

@@ -24,7 +24,12 @@ export const env = {
   appName: 'DocVault',
   timezone: process.env.TZ_NAME || 'Asia/Kolkata',
   reminderCron: process.env.REMINDER_CRON || '0 9 * * *', // every day at 09:00 IST
-  // Email (Gmail SMTP). If these are empty, emails are printed in the terminal instead (handy for development).
+  // Email. Two ways to send, checked in this order:
+  //  1. BREVO_API_KEY: Brevo's HTTPS API (free 300/day). Use this on Render: its free plan blocks SMTP ports.
+  //  2. SMTP_USER + SMTP_PASS: Gmail SMTP with an App Password (fine on your own PC).
+  // If neither is set, emails are printed in the terminal / Render logs instead (handy for development).
+  brevoApiKey: process.env.BREVO_API_KEY || '',
+  brevoApiUrl: process.env.BREVO_API_URL || 'https://api.brevo.com/v3/smtp/email',
   smtpUser: process.env.SMTP_USER || '',
   smtpPass: process.env.SMTP_PASS || '',
   mailFrom: process.env.MAIL_FROM || 'DocVault <no-reply@docvault.app>',
