@@ -122,7 +122,7 @@ export default function Home() {
                 {user?.name}
               </Text>
             </View>
-            <Pressable style={s.iconBtn} accessibilityRole="button" accessibilityLabel={`Notifications, ${unread} new`}>
+            <Pressable style={({ pressed }) => [s.iconBtn, pressed && { opacity: 0.7 }]} onPress={() => router.push('/notifications')} accessibilityRole="button" accessibilityLabel={`Notifications, ${unread} new`}>
               <Icon name="bell" size={21} color="#FFFFFF" />
               {unread ? (
                 <View style={s.badge}>
@@ -155,7 +155,7 @@ export default function Home() {
             <QuickTile icon="scan" label={t('home.scan')} tone="green" onPress={() => router.push('/add')} />
             <QuickTile icon="plus" label={t('home.addDoc')} tone="amber" onPress={() => router.push('/add')} />
             <QuickTile icon="tree" label={t('home.familyTree')} onPress={() => router.navigate('/family')} />
-            <QuickTile icon="calendar" label={t('home.calendar')} onPress={() => router.navigate('/docs')} />
+            <QuickTile icon="calendar" label={t('home.calendar')} onPress={() => router.navigate({ pathname: '/docs', params: { view: 'calendar' } })} />
           </View>
 
           <View style={s.sectionRow}>
@@ -179,7 +179,7 @@ export default function Home() {
             [0, 1, 2].map((i) => <View key={i} style={s.skeleton} />)
           ) : (
             coming.map((d) => (
-              <Pressable key={d._id} style={({ pressed }) => [s.item, pressed && { opacity: 0.8 }]} onPress={() => router.navigate('/docs')}>
+              <Pressable key={d._id} style={({ pressed }) => [s.item, pressed && { opacity: 0.8 }]} onPress={() => router.push(`/doc/${d._id}`)}>
                 <DateBadge date={d.expiryDate} status={d.status} />
                 <View style={{ flex: 1 }}>
                   <Text style={s.itemTitle} numberOfLines={1}>

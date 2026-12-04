@@ -1,11 +1,13 @@
-import { Tabs } from 'expo-router';
+import { Redirect, Tabs } from 'expo-router';
 import TabBar from '../../../components/TabBar';
 import { useTheme } from '../../../theme/ThemeContext';
+import { useAuth } from '../../../context/AuthContext';
 
-// Each file in this folder is one tab. The order here is the order in the bar;
-// TabBar puts the raised + between the 2nd and 3rd.
 export default function TabsLayout() {
   const { colors } = useTheme();
+  const { user } = useAuth();
+  // The platform admin (DocVault staff) has no family or documents: their home is the admin panel
+  if (user?.role === 'admin') return <Redirect href="/admin" />;
   return (
     <Tabs tabBar={(props) => <TabBar {...props} />} screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: colors.bg } }}>
       <Tabs.Screen name="index" />

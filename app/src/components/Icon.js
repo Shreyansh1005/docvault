@@ -40,6 +40,15 @@ const ICONS = {
       <Rect x="3" y="5" width="18" height="14" rx="2" />
       <Path d="m3 7 9 6 9-6" />
     </>
+  ), 
+  checkAll: () => <Path d="M2 13l4 4L16 7M12 15l2 2L22 7" />,
+  play: () => <Path d="M7 4v16l13-8z" />,
+  chart: () => <Path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />,
+  users: () => (
+    <>
+      <Circle cx="9" cy="8" r="3.5" />
+      <Path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8" />
+    </>
   ),
   lock: () => (
     <>
@@ -77,6 +86,29 @@ const ICONS = {
   arrowRight: () => <Path d="M5 12h14M13 6l6 6-6 6" />,
   check: () => <Path d="m5 12 5 5 9-10" />,
   shield: () => <Path d="M12 3 4 6v6c0 5 3.4 8.6 8 9.9 4.6-1.3 8-4.9 8-9.9V6zM9 12l2 2 4-4" />,
+  back: () => <Path d="m15 6-6 6 6 6" />,
+  x: () => <Path d="M6 6l12 12M18 6 6 18" />,
+  edit: () => <Path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4" />,
+  trash: () => <Path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />,
+  userPlus: () => (
+    <>
+      <Circle cx="10" cy="8" r="4" />
+      <Path d="M3 21a7 7 0 0 1 14 0M19 8v6M16 11h6" />
+    </>
+  ),
+  send: () => <Path d="M21 3 10 14M21 3l-7 18-4-7-7-4z" />,
+  crown: () => <Path d="m3 8 4 4 5-7 5 7 4-4-2 11H5zM5 19h14" />,
+  drop: () => <Path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z" />,
+  filter: () => <Path d="M4 5h16M7 12h10M10 19h4" />,
+  upload: () => <Path d="M12 16V4M7 9l5-5 5 5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />,
+  download: () => <Path d="M12 4v12M7 11l5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />,
+  camera: () => (
+    <>
+      <Path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z" />
+      <Circle cx="12" cy="13.5" r="3.5" />
+    </>
+  ),
+  file: () => <Path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4" />,
 };
 
 export default function Icon({ name, size = 22, color = '#000', strokeWidth = 2 }) {

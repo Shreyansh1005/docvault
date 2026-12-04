@@ -15,6 +15,7 @@ let authToken = null;
 export function setAuthToken(token) {
   authToken = token;
 }
+export const getAuthToken = () => authToken; // used by file upload/download (lib/files.js)
 
 // AuthContext registers a function to run when the server says our session is no longer valid
 let onSessionExpired = null;
